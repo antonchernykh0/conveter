@@ -1,0 +1,211 @@
+import { useState } from "react";
+
+export default function ConverterArticle() {
+  return (
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Manrope:wght@400;500;600&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        .article-wrap { font-family: 'Manrope', sans-serif; max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #92610a; background: #fdf3dc; padding: 4px 12px; border-radius: 4px; margin-bottom: 1.25rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 44px); font-weight: 700; line-height: 1.2; color: #1a1a1a; margin-bottom: 1rem; }
+        .subtitle { font-size: 17px; line-height: 1.7; color: #555; margin-bottom: 2rem; max-width: 600px; }
+        .divider { border: none; border-top: 1px solid #e5e5e5; margin: 2rem 0; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; margin: 2.5rem 0 1rem; line-height: 1.3; color: #1a1a1a; }
+        h3 { font-size: 17px; font-weight: 600; margin: 1.75rem 0 0.5rem; color: #1a1a1a; }
+        p { font-size: 16px; line-height: 1.8; color: #555; margin-bottom: 1rem; }
+        .highlight { color: #1a1a1a; font-weight: 500; }
+        .callout { background: #f5f5f5; border-left: 3px solid #555; border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin: 1.5rem 0; font-size: 16px; line-height: 1.7; color: #1a1a1a; }
+        .callout.warn { border-left-color: #d4860a; background: #fdf3dc; }
+        .callout.success { border-left-color: #3b8f3b; background: #edf7ed; }
+        .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1.5rem 0; }
+        .pain-card { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; }
+        .pain-card .icon { font-size: 18px; margin-bottom: 8px; }
+        .pain-card p { font-size: 14px; margin: 0; color: #666; }
+        .pain-card strong { display: block; font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+        .big-quote { font-family: 'Playfair Display', serif; font-size: clamp(18px, 3vw, 24px); font-style: italic; line-height: 1.5; color: #1a1a1a; border-left: 3px solid #ccc; padding-left: 1.25rem; margin: 2rem 0; }
+        .steps { margin: 1.5rem 0; display: flex; flex-direction: column; gap: 12px; }
+        .step { display: flex; align-items: flex-start; gap: 14px; background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; }
+        .step-num { min-width: 28px; height: 28px; border-radius: 50%; background: #dbeeff; color: #1565c0; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+        .step-content strong { display: block; font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+        .step-content p { font-size: 14px; margin: 0; color: #666; line-height: 1.6; }
+        .tros-block { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; margin: 2rem 0; }
+        .tros-header { background: #dbeeff; padding: 1rem 1.25rem; border-bottom: 1px solid #b3d4f5; }
+        .tros-header h3 { margin: 0; font-size: 16px; font-weight: 600; color: #0c4a8f; }
+        .tros-header p { font-size: 13px; color: #1565c0; margin: 4px 0 0; }
+        .tros-body { padding: 1.25rem; }
+        .tros-phase { display: flex; gap: 14px; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee; }
+        .tros-phase:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .tros-dot { min-width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
+        .before { background: #888; }
+        .during { background: #378ADD; }
+        .after { background: #639922; }
+        .tros-phase-text strong { font-size: 14px; font-weight: 600; color: #1a1a1a; display: block; margin-bottom: 3px; }
+        .tros-phase-text p { font-size: 14px; margin: 0; color: #666; line-height: 1.6; }
+        .benefits-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.5rem 0; }
+        .benefit-pill { display: flex; align-items: center; gap: 7px; padding: 8px 14px; background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 100px; font-size: 14px; font-weight: 500; color: #1a1a1a; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot-blue { background: #378ADD; }
+        .dot-green { background: #639922; }
+        .dot-amber { background: #EF9F27; }
+        .cta-block { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 12px; padding: 2rem; margin-top: 2.5rem; text-align: center; }
+        .cta-block h2 { margin-top: 0; font-size: 24px; }
+        .cta-block p { font-size: 15px; max-width: 500px; margin: 0 auto 1.25rem; }
+        .cta-btn { display: inline-block; padding: 13px 28px; background: #1a1a1a; color: #fff; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; border: none; font-family: 'Manrope', sans-serif; transition: opacity 0.15s; }
+        .cta-btn:hover { opacity: 0.75; }
+        .cta-sub { font-size: 13px; color: #888; margin-top: 0.75rem !important; }
+        .reading-time { font-size: 13px; color: #999; margin-bottom: 2rem; }
+        ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+        ul li { font-size: 16px; line-height: 1.8; color: #555; margin-bottom: 4px; }
+        ul li strong { color: #1a1a1a; }
+      `}</style>
+
+      <div className="article-wrap">
+        <span className="tag">Для фрилансеров 2026</span>
+
+        <h1>Почему умные фрилансеры зарабатывают в 3 раза больше за ту же работу — и при чём здесь не навыки</h1>
+        <p className="subtitle">Дизайнеры, таргетологи, SMM-специалисты, контент-мейкеры, блогеры. Если вы работаете сами на себя — эта статья про вас.</p>
+        <p className="reading-time">7 минут чтения</p>
+        <hr className="divider" />
+
+        <h2>Начнём с неудобного вопроса</h2>
+        <p>Вы выросли как специалист за последний год? Скорее всего, да. Стали брать больше клиентов? Тоже да.</p>
+        <p>Тогда почему ощущение, что <span className="highlight">доход вырос на 20%, а нагрузка — на 80%?</span></p>
+        <p>Вы делаете больше, лучше, быстрее. Но каждый месяц — снова с нуля. Снова ищете клиентов. Снова объясняете ценность. Снова боитесь взять проект покрупнее — а вдруг не вытянете?</p>
+        <div className="callout warn">
+          Это не ваша вина. Это системная проблема большинства фрилансеров. И у неё есть конкретное решение — но сначала честно разберём в чём дело.
+        </div>
+        <hr className="divider" />
+
+        <h2>Узнаёте себя хотя бы в одном?</h2>
+        <div className="pain-grid">
+          {[
+            { icon: "🎨", title: "Дизайнер", text: "Делаешь красивые работы, но клиенты торгуются. Портфолио есть, очереди из клиентов — нет." },
+            { icon: "📱", title: "SMM-специалист", text: "Ведёшь 4 проекта параллельно, но нет ощущения что растёшь. Одни и те же бюджеты, одни и те же чеки." },
+            { icon: "🎯", title: "Таргетолог", text: "Умеешь настраивать. Но каждый новый крупный проект — страшно. Вдруг сольёшь бюджет. Вдруг не вытянешь." },
+            { icon: "✏️", title: "Контент-криэйтор", text: "Идеи есть, контент получается. Но непонятно как выйти на постоянный поток платящих клиентов." },
+            { icon: "📸", title: "Блогер", text: "Аудитория растёт, но монетизация непредсказуема. Один месяц хорошо — следующий снова тишина." },
+            { icon: "💡", title: "Любой фрилансер", text: "Навыки есть. Результаты есть. Но стабильности — нет. И непонятно что менять." },
+          ].map((c, i) => (
+            <div className="pain-card" key={i}>
+              <div className="icon">{c.icon}</div>
+              <strong>{c.title}</strong>
+              <p>{c.text}</p>
+            </div>
+          ))}
+        </div>
+        <p>Если хоть одно попало в точку — читайте дальше. Потому что дальше будет не мотивационный текст, а конкретная механика.</p>
+        <hr className="divider" />
+
+        <h2>В чём на самом деле разница между теми кто зарабатывает 1000€ и теми кто зарабатывает 3000€</h2>
+        <p>Это не про навыки. Я работал с достаточным количеством специалистов чтобы сказать точно — <span className="highlight">между человеком на 800€ и человеком на 2500€ часто нет большой разницы в профессионализме.</span></p>
+        <p>Разница в трёх вещах:</p>
+        <div className="steps">
+          {[
+            { n: "1", title: "Система привлечения клиентов", text: "Не \"искать клиентов\" а иметь процесс при котором клиенты приходят регулярно — без ежемесячной паники." },
+            { n: "2", title: "Уверенность брать более крупные проекты", text: "Не бояться сказать \"да\" когда бюджет больше обычного. Не чувствовать себя самозванцем рядом с серьёзным клиентом." },
+            { n: "3", title: "Умение продавать себя дороже", text: "Знать как обосновать чек, как вести переговоры, как не соглашаться на первую же цифру которую называет клиент." },
+          ].map((s, i) => (
+            <div className="step" key={i}>
+              <div className="step-num">{s.n}</div>
+              <div className="step-content">
+                <strong>{s.title}</strong>
+                <p>{s.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="big-quote">"Я знал как делать работу. Но я не знал как зарабатывать на этой работе нормальные деньги."</div>
+        <hr className="divider" />
+
+        <h2>Почему опыт не конвертируется в деньги автоматически</h2>
+        <p>Вот что происходит у большинства фрилансеров:</p>
+        <ul>
+          <li>Берут проект → делают хорошо → клиент доволен</li>
+          <li>Ждут что клиент сам придёт снова или приведёт других</li>
+          <li>Иногда так и происходит, но <strong>непредсказуемо</strong></li>
+          <li>Каждый месяц — стресс: хватит ли денег?</li>
+        </ul>
+        <p>Это не рост. Это выживание с хорошим резюме.</p>
+        <p>Настоящий рост выглядит иначе. Когда у вас есть <span className="highlight">система при которой вы не ищете клиентов — клиенты находят вас.</span> Когда вы берёте проекты не из страха что больше ничего не будет, а потому что этот проект вам интересен и хорошо оплачивается.</p>
+        <div className="callout success">
+          Это достижимо. И это не про "прокачать личный бренд" или "вести блог каждый день". Это про конкретные механики которые работают в 2026 году.
+        </div>
+        <hr className="divider" />
+
+        <h2>Конкретная точка где большинство теряет деньги прямо сейчас</h2>
+        <p>Приходит интересный клиент. Проект крупнее обычного. Бюджет хороший. И вместо того чтобы уверенно сказать "берусь" — начинается внутренний монолог:</p>
+        <div className="callout">"А вдруг не справлюсь? А вдруг сделаю что-то не так? Я работал с бюджетами до X, а тут X*3. Что если возникнет проблема и некому будет помочь? Что если испорчу репутацию?"</div>
+        <p><span className="highlight">Это не трусость. Это отсутствие страховочной сети.</span></p>
+        <p>Когда ты работаешь один — любая ошибка полностью твоя. Нет никого кто мог бы проверить до запуска. Нет никого кто помог бы разобраться когда что-то пошло не так. Нет никого кто разобрал бы что произошло после.</p>
+        <hr className="divider" />
+
+        <div className="tros-block">
+          <div className="tros-header">
+            <h3>Система страховочного троса</h3>
+            <p>Как брать крупные проекты уверенно — даже когда работаешь один</p>
+          </div>
+          <div className="tros-body">
+            {[
+              { dot: "before", title: "До запуска", text: "Показываешь настройки и план → получаешь проверку → идёшь в работу с уверенностью. Никаких сюрпризов которые можно было предотвратить." },
+              { dot: "during", title: "Во время работы", text: "Возникла проблема → пишешь → решаете вместе. Ты не один со сложным кейсом. Есть кому спросить в любой момент." },
+              { dot: "after",  title: "После", text: "Разбираете что сработало, что нет. Каждый проект становится точкой роста — а не просто закрытой задачей." },
+            ].map((ph, i) => (
+              <div className="tros-phase" key={i}>
+                <div className={`tros-dot ${ph.dot}`} />
+                <div className="tros-phase-text">
+                  <strong>{ph.title}</strong>
+                  <p>{ph.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="benefits-row">
+          {[
+            { cls: "dot-blue",  label: "Безопасность — я защищён если что-то пойдёт не так" },
+            { cls: "dot-green", label: "Смелость — могу пробовать, потому что есть подстраховка" },
+            { cls: "dot-amber", label: "Спокойствие — не нужно паниковать, есть кому помочь" },
+          ].map((b, i) => (
+            <div className="benefit-pill" key={i}>
+              <span className={`dot ${b.cls}`} />
+              {b.label}
+            </div>
+          ))}
+        </div>
+        <hr className="divider" />
+
+        <h2>Что происходит когда у тебя есть такая система</h2>
+        <p><span className="highlight">Таргетолог.</span> Полгода работал с бюджетами до 500€. Через месяц совместной работы взял проект с бюджетом 5 000€ — и не слил его.</p>
+        <p><span className="highlight">SMM-специалист.</span> Вела 5 клиентов по 150€. Через 6 недель — 3 клиента по 400€. Работы меньше, денег больше.</p>
+        <p><span className="highlight">Контент-криэйтор.</span> Выстроили систему — за месяц 4 входящих заявки без холодного поиска.</p>
+        <div className="callout">Суммарно клиенты с которыми я работал сделали 500 000$+ в выручке. Не потому что я делал работу за них — а потому что рядом был человек который помогал не совершать дорогих ошибок.</div>
+        <hr className="divider" />
+
+        <h2>Для кого это точно подойдёт</h2>
+        <ul>
+          <li>У вас уже есть навык и минимальный опыт — вы не совсем новичок</li>
+          <li>Вы хотите расти: брать лучших клиентов, зарабатывать больше</li>
+          <li>Вы готовы работать над реальными проектами — не изучать теорию</li>
+          <li>Вы хотите перестать работать в одиночку без поддержки</li>
+        </ul>
+        <h2>Для кого не подойдёт</h2>
+        <ul>
+          <li>Вы ищете волшебную таблетку без усилий со своей стороны</li>
+          <li>Вы только начинаете и у вас ещё нет ни одного клиента</li>
+          <li>Вас устраивает текущая ситуация</li>
+        </ul>
+        <hr className="divider" />
+
+        <div className="cta-block">
+          <h2>Готовы разобраться как это работает в вашем случае?</h2>
+          <p>Провожу бесплатные консультации 1 на 1. Расскажите про себя — я покажу конкретно что и как изменить чтобы выйти на следующий уровень.</p>
+          <p style={{ fontSize: 15, color: "#888", marginBottom: "1.25rem" }}>Никаких продаж в лоб. Никаких шаблонных советов. Только разбор вашей ситуации.</p>
+          <button className="cta-btn">Записаться на консультацию →</button>
+          <p className="cta-sub">Осталось несколько мест на этой неделе</p>
+        </div>
+      </div>
+    </>
+  );
+}
